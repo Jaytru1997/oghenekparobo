@@ -62,7 +62,7 @@ export const TechieView: React.FC<TechieViewProps> = ({
 
   const [termCmd, setTermCmd] = useState('whoami')
   const [termOut, setTermOut] = useState(
-    `${PROFILE.name}. Full-Stack, AI Systems & Web3 Architect.`,
+    `${PROFILE.name}. Full-Stack Software Engineer. Builder.`,
   )
 
   useEffect(() => subscribeSound(setSoundOn), [])
@@ -161,7 +161,7 @@ export const TechieView: React.FC<TechieViewProps> = ({
   useEffect(() => {
     if (activeTab === 'whoami') {
       setTermCmd('whoami')
-      setTermOut(`${PROFILE.name}. Full-Stack, AI Systems & Web3 Architect.`)
+      setTermOut(`${PROFILE.name}. Full-Stack Software Engineer. Builder.`)
     } else if (activeTab === 'stack') {
       const cat = STACK_CATEGORIES.find((c) => c.id === stackCat) || STACK_CATEGORIES[1]
       setTermCmd(`stack --area ${cat.id}`)
@@ -205,7 +205,7 @@ export const TechieView: React.FC<TechieViewProps> = ({
     }
     if (cmd === 'whoami') {
       scrollTo('whoami')
-      setTermOut(`${PROFILE.name}. Full-Stack, AI Systems & Web3 Architect.`)
+      setTermOut(`${PROFILE.name}. Full-Stack Software Engineer. Builder.`)
       return
     }
     if (cmd === 'human') {

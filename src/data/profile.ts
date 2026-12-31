@@ -90,7 +90,8 @@ export const PROFILE = {
   name: 'Oghenekparobo Onosemuode',
   shortName: 'Oghenekparobo',
   wordmark: 'OGHENEKPAROBO',
-  moniker: 'AI & Systems Architect',
+  moniker: 'Full-Stack Engineer',
+  siteUrl: 'https://oghenekparobo.lesous.ng',
   terminalUser: 'kparobo@workspace',
   email: 'kparaboj@gmail.com',
   location: 'Nigeria, available worldwide',
@@ -128,8 +129,15 @@ export const HUMAN_HERO = {
   primaryCta: 'Book a conversation',
   secondaryCta: 'See what I am building',
   credentials: [
-    { label: 'Principal Engineer', value: 'Lesous Technology LTD' },
-    { label: 'AI & Web3 Architect', value: 'HD Solutions · Japar Org (UK)' },
+    {
+      label: 'Full-Stack Software Engineer',
+      value: 'Web, AI & Production Systems',
+    },
+    {
+      label: 'Building at',
+      value: 'Lesous Technology LTD',
+      url: 'https://lesous.ng',
+    },
   ],
 } as const
 
@@ -305,12 +313,13 @@ export const PROJECTS: ProjectItem[] = [
       'Multi-tenant enterprise ERP & AI BI SaaS across 9 verified modules: double-entry accounting, POS, Hospital EMR, Atelier & Gemini forecasting.',
     shortSummary:
       '9-phase multi-tenant ERP (61/61 parity checks) with 3-tier outlet gating, double-entry ledgers, Hospital EMR & Gemini 2.5 forecasting.',
-    status: 'Production SaaS · Lesous',
+    ctaLabel: 'Visit Runwise',
+    ctaUrl: 'https://runwise.lesous.ng',
     techStack:
       'Next.js 16.5, React 19, TypeScript 5, Supabase PostgreSQL (RLS & Realtime CDC), Gemini 2.5 Flash, Cloudinary, Bachs.io, PWA',
     diagram: 'runwise',
     terminalOutput:
-      'RUNWISE (Lesous). 9-phase multi-tenant ERP, 3-tier RLS gating, Hospital EMR, POS, Gemini 2.5 BI.',
+      'RUNWISE (runwise.lesous.ng). 9-phase multi-tenant ERP, 3-tier RLS gating, Hospital EMR, POS, Gemini 2.5 BI.',
     showInTechie: true,
     showInHumanRow: true,
   },
@@ -541,7 +550,7 @@ export const SERVICES: ServiceItem[] = [
       'Automated Pytest, Vitest & Playwright suites',
     ],
     bestFor: [
-      'Startups shipping past MVP with a Principal lead',
+      'Startups shipping past MVP with a senior full-stack engineer',
       'Enterprise teams rebuilding fragile monoliths',
       'Products needing sub-second real-time sync',
     ],
@@ -669,9 +678,9 @@ export const SERVICES: ServiceItem[] = [
     id: 'principal-advisory',
     keyNum: 7,
     keyLabel: 'ADVISORY',
-    title: 'PRINCIPAL ADVISORY',
+    title: 'TECHNICAL ADVISORY',
     summary:
-      'Fractional principal stewardship directing engineers, reviewing PRs and shipping executive-trust roadmaps.',
+      'Hands-on engineering advisory directing developers, reviewing PRs and shipping reliable production roadmaps.',
     whatYouGet: [
       'Weekly architecture & delivery reviews',
       'Async design doc & codebase feedback',
@@ -686,7 +695,7 @@ export const SERVICES: ServiceItem[] = [
     pricing: 'Monthly retainer',
     contactTopic: 'Advisory',
     terminalOutput:
-      'Principal advisory. Fractional engineering leadership & architecture stewardship.',
+      'Technical advisory. Hands-on engineering leadership & production code reviews.',
   },
 ]
 
@@ -707,18 +716,20 @@ export const TECHIE_CONTACT_TOPICS = [
 ] as const
 
 export const SOCIAL_LINKS: SocialLink[] = [
+  { label: 'Lesous', url: 'https://lesous.ng' },
   { label: 'GitHub', url: 'https://github.com/Jaytru1997' },
   { label: 'NPM', url: 'https://www.npmjs.com/package/react-concierge-chat' },
   { label: 'Linktree', url: 'https://linktr.ee/oghenekparobo' },
-  { label: 'LinkedIn', url: 'https://linkedin.com' },
-  { label: 'X', url: 'https://x.com' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/oghenekparobo-onosemuode' },
+  { label: 'X', url: 'https://x.com/an_onosemuode' },
   { label: 'YouTube', url: 'https://youtube.com' },
 ]
 
 export const TECHIE_SOCIAL_LINKS: SocialLink[] = [
+  { label: 'Lesous', url: 'https://lesous.ng' },
   { label: 'GitHub', url: 'https://github.com/Jaytru1997' },
   { label: 'NPM', url: 'https://www.npmjs.com/package/react-concierge-chat' },
   { label: 'Linktree', url: 'https://linktr.ee/oghenekparobo' },
-  { label: 'LinkedIn', url: 'https://linkedin.com' },
-  { label: 'X', url: 'https://x.com' },
+  { label: 'LinkedIn', url: 'https://www.linkedin.com/in/oghenekparobo-onosemuode' },
+  { label: 'X', url: 'https://x.com/an_onosemuode' },
 ]

@@ -42,7 +42,20 @@ export const HumanHero: React.FC<HumanHeroProps> = ({
           {HUMAN_HERO.credentials.map((cred) => (
             <div key={cred.label}>
               <dt>{cred.label}</dt>
-              <dd>{cred.value}</dd>
+              <dd>
+                {'url' in cred && cred.url ? (
+                  <a
+                    href={cred.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{ textDecoration: 'underline', textUnderlineOffset: '4px' }}
+                  >
+                    {cred.value}
+                  </a>
+                ) : (
+                  cred.value
+                )}
+              </dd>
             </div>
           ))}
         </dl>

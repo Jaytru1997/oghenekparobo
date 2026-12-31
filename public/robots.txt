@@ -1,0 +1,32 @@
+# Robots.txt for https://oghenekparobo.lesous.ng
+# LLM overview: https://oghenekparobo.lesous.ng/llms.txt
+# Full engineering dossier: https://oghenekparobo.lesous.ng/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://oghenekparobo.lesous.ng/sitemap.xml

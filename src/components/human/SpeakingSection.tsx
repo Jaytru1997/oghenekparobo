@@ -51,7 +51,7 @@ export const SpeakingSection: React.FC<SpeakingSectionProps> = ({
         />
         <div className="speaking-overlay">
           <h3>BEYOND CODE</h3>
-          <p>Principal Engineer · Lesous Technology LTD</p>
+          <p>Oghenekparobo Onosemuode · Full-Stack Software Engineer</p>
         </div>
       </div>
     </section>

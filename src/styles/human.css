@@ -1043,6 +1043,17 @@
   color: var(--paper);
 }
 
+.speaking-company-link {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.2s ease;
+}
+
+.speaking-company-link:hover {
+  color: var(--red);
+}
+
 @media (max-width: 960px) {
   .speaking {
     grid-template-columns: 1fr;

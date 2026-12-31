@@ -21,7 +21,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       <span className={`logo-crest ${onDark ? 'on-dark' : ''}`} aria-hidden="true">
         <img src={PROFILE.humanFacePath} alt="" />
         <span className="logo-crest-cap">{PROFILE.shortName.slice(0, 7).toUpperCase()}</span>
-        <span className="logo-crest-tag">ARCHITECT</span>
+        <span className="logo-crest-tag">FULL-STACK</span>
       </span>
       <span
         className={`logo-wordmark ${hideWordmarkOnMobile ? 'entry-logo-wordmark' : ''} ${wordmarkClassName}`}
