@@ -4,6 +4,7 @@ import { type InstrumentType, playNote, playTick } from '../../utils/sound'
 interface PianoKeyDef {
   id: string
   label: string
+  shortcut: string
   code: string
   freq: number
   isBlack: boolean
@@ -13,26 +14,26 @@ interface PianoKeyDef {
 }
 
 const WHITE_KEYS: PianoKeyDef[] = [
-  { id: 'C4', label: 'A', code: 'KeyA', freq: 261.63, isBlack: false },
-  { id: 'D4', label: 'S', code: 'KeyS', freq: 293.66, isBlack: false },
-  { id: 'E4', label: 'D', code: 'KeyD', freq: 329.63, isBlack: false },
-  { id: 'F4', label: 'F', code: 'KeyF', freq: 349.23, isBlack: false },
-  { id: 'G4', label: 'G', code: 'KeyG', freq: 392.0, isBlack: false },
-  { id: 'A4', label: 'H', code: 'KeyH', freq: 440.0, isBlack: false },
-  { id: 'B4', label: 'J', code: 'KeyJ', freq: 493.88, isBlack: false },
-  { id: 'C5', label: 'K', code: 'KeyK', freq: 523.25, isBlack: false, desktopOnly: true },
-  { id: 'D5', label: 'L', code: 'KeyL', freq: 587.33, isBlack: false, desktopOnly: true },
-  { id: 'E5', label: ';', code: 'Semicolon', freq: 659.25, isBlack: false, desktopOnly: true },
+  { id: 'C4', label: 'C', shortcut: 'A', code: 'KeyA', freq: 261.63, isBlack: false },
+  { id: 'D4', label: 'D', shortcut: 'S', code: 'KeyS', freq: 293.66, isBlack: false },
+  { id: 'E4', label: 'E', shortcut: 'D', code: 'KeyD', freq: 329.63, isBlack: false },
+  { id: 'F4', label: 'F', shortcut: 'F', code: 'KeyF', freq: 349.23, isBlack: false },
+  { id: 'G4', label: 'G', shortcut: 'G', code: 'KeyG', freq: 392.0, isBlack: false },
+  { id: 'A4', label: 'A', shortcut: 'H', code: 'KeyH', freq: 440.0, isBlack: false },
+  { id: 'B4', label: 'B', shortcut: 'J', code: 'KeyJ', freq: 493.88, isBlack: false },
+  { id: 'C5', label: 'C', shortcut: 'K', code: 'KeyK', freq: 523.25, isBlack: false, desktopOnly: true },
+  { id: 'D5', label: 'D', shortcut: 'L', code: 'KeyL', freq: 587.33, isBlack: false, desktopOnly: true },
+  { id: 'E5', label: 'E', shortcut: ';', code: 'Semicolon', freq: 659.25, isBlack: false, desktopOnly: true },
 ]
 
 const BLACK_KEYS: PianoKeyDef[] = [
-  { id: 'C#4', label: 'W', code: 'KeyW', freq: 277.18, isBlack: true, whiteIndex: 1 },
-  { id: 'D#4', label: 'E', code: 'KeyE', freq: 311.13, isBlack: true, whiteIndex: 2 },
-  { id: 'F#4', label: 'T', code: 'KeyT', freq: 369.99, isBlack: true, whiteIndex: 4 },
-  { id: 'G#4', label: 'Y', code: 'KeyY', freq: 415.3, isBlack: true, whiteIndex: 5 },
-  { id: 'A#4', label: 'U', code: 'KeyU', freq: 466.16, isBlack: true, whiteIndex: 6 },
-  { id: 'C#5', label: 'O', code: 'KeyO', freq: 554.37, isBlack: true, whiteIndex: 8, desktopOnly: true },
-  { id: 'D#5', label: 'P', code: 'KeyP', freq: 622.25, isBlack: true, whiteIndex: 9, desktopOnly: true },
+  { id: 'C#4', label: 'C#', shortcut: 'W', code: 'KeyW', freq: 277.18, isBlack: true, whiteIndex: 1 },
+  { id: 'D#4', label: 'D#', shortcut: 'E', code: 'KeyE', freq: 311.13, isBlack: true, whiteIndex: 2 },
+  { id: 'F#4', label: 'F#', shortcut: 'T', code: 'KeyT', freq: 369.99, isBlack: true, whiteIndex: 4 },
+  { id: 'G#4', label: 'G#', shortcut: 'Y', code: 'KeyY', freq: 415.3, isBlack: true, whiteIndex: 5 },
+  { id: 'A#4', label: 'A#', shortcut: 'U', code: 'KeyU', freq: 466.16, isBlack: true, whiteIndex: 6 },
+  { id: 'C#5', label: 'C#', shortcut: 'O', code: 'KeyO', freq: 554.37, isBlack: true, whiteIndex: 8, desktopOnly: true },
+  { id: 'D#5', label: 'D#', shortcut: 'P', code: 'KeyP', freq: 622.25, isBlack: true, whiteIndex: 9, desktopOnly: true },
 ]
 
 const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS]
@@ -174,13 +175,14 @@ export const MusicSection: React.FC = () => {
               className={`piano-white ${key.desktopOnly ? 'is-desktop-only' : ''} ${
                 activeIds.has(key.id) ? 'is-down' : ''
               }`}
-              aria-label={`Piano key ${key.id}`}
+              aria-label={`Piano key ${key.id} (keyboard ${key.shortcut})`}
               onPointerDown={() => triggerNote(key.id, key.freq)}
               onPointerEnter={() => {
                 if (isPointerDown) triggerNote(key.id, key.freq)
               }}
             >
-              {key.label}
+              <span className="piano-note">{key.label}</span>
+              <kbd className="piano-kbd">{key.shortcut}</kbd>
             </button>
           ))}
 
@@ -195,7 +197,7 @@ export const MusicSection: React.FC = () => {
                   activeIds.has(key.id) ? 'is-down' : ''
                 }`}
                 style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
-                aria-label={`Piano key ${key.id}`}
+                aria-label={`Piano key ${key.id} (keyboard ${key.shortcut})`}
                 onPointerDown={(e) => {
                   e.stopPropagation()
                   setIsPointerDown(true)
@@ -205,7 +207,8 @@ export const MusicSection: React.FC = () => {
                   if (isPointerDown) triggerNote(key.id, key.freq)
                 }}
               >
-                {key.label}
+                <span className="piano-note">{key.label}</span>
+                <kbd className="piano-kbd">{key.shortcut}</kbd>
               </button>
             )
           })}

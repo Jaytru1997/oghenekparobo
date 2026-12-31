@@ -854,9 +854,9 @@
 
 .project-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) auto;
+  grid-template-columns: minmax(min-content, 1.25fr) minmax(240px, 1fr) auto;
   align-items: center;
-  gap: clamp(18px, 3vw, 48px);
+  gap: clamp(24px, 3.2vw, 52px);
   padding: clamp(28px, 3.8vw, 46px) clamp(16px, 2vw, 28px);
   margin: 0 calc(clamp(16px, 2vw, 28px) * -1);
   border-bottom: 2px solid var(--ink);
@@ -875,9 +875,10 @@
   margin: 0;
   font-family: var(--head);
   font-weight: 400;
-  font-size: clamp(46px, 6.2vw, 96px);
+  font-size: clamp(38px, 4.4vw, 70px);
   line-height: 0.9;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .project-row-desc {
@@ -909,12 +910,15 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1080px) {
   .project-row {
     grid-template-columns: 1fr;
     gap: 14px;
     padding: 28px 14px;
     margin: 0 -14px;
+  }
+  .project-row-name {
+    white-space: normal;
   }
 }
 
@@ -1153,9 +1157,11 @@
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-bottom: 14px;
   color: #5e5a56;
   font-family: var(--body);
   font-weight: 600;
@@ -1186,11 +1192,13 @@
   box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
   z-index: 3;
   display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 18px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  padding-bottom: 14px;
   color: #e4e1dc;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   transition: transform 0.06s ease, background 0.06s ease;
   transform: translateX(-50%);
@@ -1199,6 +1207,64 @@
 .piano-black.is-down {
   background: linear-gradient(180deg, var(--red) 0%, #8c1f1c 100%);
   transform: translateX(-50%) translateY(3px);
+}
+
+.piano-note {
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.piano-white .piano-note {
+  font-size: 17px;
+  color: #1a1816;
+}
+
+.piano-white.is-down .piano-note {
+  color: var(--red);
+}
+
+.piano-black .piano-note {
+  font-size: 13px;
+  color: #f4f2ee;
+}
+
+.piano-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  transition: background-color 0.06s ease, border-color 0.06s ease, color 0.06s ease;
+}
+
+.piano-white .piano-kbd {
+  color: #6b655f;
+  background: rgba(11, 11, 11, 0.05);
+  border: 1px solid rgba(11, 11, 11, 0.22);
+}
+
+.piano-white.is-down .piano-kbd {
+  color: var(--paper);
+  background: var(--red);
+  border-color: var(--red);
+}
+
+.piano-black .piano-kbd {
+  color: #d6d2cc;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.26);
+}
+
+.piano-black.is-down .piano-kbd {
+  color: var(--ink);
+  background: var(--paper);
+  border-color: var(--paper);
 }
 
 /* Interactive String Fretboard (Guitar & Bass) */
@@ -1273,7 +1339,8 @@
 
 @media (max-width: 768px) {
   .piano-white.is-desktop-only,
-  .piano-black.is-desktop-only {
+  .piano-black.is-desktop-only,
+  .piano-kbd {
     display: none;
   }
 }

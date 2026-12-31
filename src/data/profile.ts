@@ -19,7 +19,14 @@ export interface ProjectItem {
   ctaLabel?: string
   ctaUrl?: string
   techStack: string
-  diagram?: 'competelligence' | 'auditelligence' | 'xelfuel' | 'japar' | 'aetherflow'
+  diagram?:
+    | 'runwise'
+    | 'hub'
+    | 'xelfuel'
+    | 'competelligence'
+    | 'auditelligence'
+    | 'japar'
+    | 'aetherflow'
   terminalOutput: string
   featured?: boolean
   showInTechie?: boolean
@@ -292,6 +299,56 @@ export const IDE_CODE_LINES: Array<{
 
 export const PROJECTS: ProjectItem[] = [
   {
+    id: 'runwise',
+    name: 'RUNWISE',
+    humanSummary:
+      'Multi-tenant enterprise ERP & AI BI SaaS across 9 verified modules: double-entry accounting, POS, Hospital EMR, Atelier & Gemini forecasting.',
+    shortSummary:
+      '9-phase multi-tenant ERP (61/61 parity checks) with 3-tier outlet gating, double-entry ledgers, Hospital EMR & Gemini 2.5 forecasting.',
+    status: 'Production SaaS · Lesous',
+    techStack:
+      'Next.js 16.5, React 19, TypeScript 5, Supabase PostgreSQL (RLS & Realtime CDC), Gemini 2.5 Flash, Cloudinary, Bachs.io, PWA',
+    diagram: 'runwise',
+    terminalOutput:
+      'RUNWISE (Lesous). 9-phase multi-tenant ERP, 3-tier RLS gating, Hospital EMR, POS, Gemini 2.5 BI.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
+    id: 'hub',
+    name: 'LESOUS HUB',
+    humanSummary:
+      'Multi-tenant storefront platform & Hub Studio visual editor: 30 WCAG-AA industry templates, custom domains, WhatsApp cart & RunWise ERP sync.',
+    shortSummary:
+      'Zero-commission storefront engine with 30 WCAG-AA templates, custom domain proxy rewriting, IndexNow isolation & encrypted RunWise sync.',
+    ctaLabel: 'Visit Lesous Hub',
+    ctaUrl: 'https://hub.lesous.ng',
+    techStack:
+      'Next.js 16.5 (Turbopack, Proxy), React 19, MongoDB + Mongoose 9, Cloudinary, Bachs.io, IndexNow, Gemini AI, AES-256-GCM',
+    diagram: 'hub',
+    terminalOutput:
+      'LESOUS HUB (hub.lesous.ng). 30 WCAG-AA templates, Hub Studio visual editor, custom domains, RunWise HMAC-v2 sync.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
+    id: 'xelfuel',
+    name: 'XELFUEL',
+    humanSummary:
+      "On-demand downstream energy marketplace with Depot-Isolated XelWallets, Sturges' Rule pump clustering, NRS QR invoices & n8n Twilio IVR dispatch.",
+    shortSummary:
+      "Depot-isolated XelWallets, Sturges' Rule pump pricing, NRS 7.5% VAT QR invoices, Daily.co 24/7 VoIP & <45s n8n IVR dispatch.",
+    ctaLabel: 'Visit Xelfuel',
+    ctaUrl: 'https://xelfuel.ng',
+    techStack:
+      'Next.js 16.2, React 19, Supabase RLS & Realtime, Daily.co WebRTC, n8n, Twilio IVR, NigeriaBulkSMS TTS, Bachs.io / Paystack, jsPDF',
+    diagram: 'xelfuel',
+    terminalOutput:
+      'XELFUEL (xelfuel.ng). Depot-isolated XelWallets, Sturges pump clustering, NRS QR invoices & <45s n8n voice dispatch.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
     id: 'competelligence',
     name: 'COMPETELLIGENCE',
     humanSummary:
@@ -320,23 +377,6 @@ export const PROJECTS: ProjectItem[] = [
     diagram: 'auditelligence',
     terminalOutput:
       'AUDITELLIGENCE (HD Solutions). Dual-LLM parity (Bedrock + OpenAI), AVA copilot, ISO 27001 evaluator.',
-    showInTechie: true,
-    showInHumanRow: true,
-  },
-  {
-    id: 'xelfuel',
-    name: 'XELFUEL',
-    humanSummary:
-      'On-demand energy logistics PWA with n8n autonomous dispatch via Twilio IVR voice calls & NigeriaBulkSMS fallback.',
-    shortSummary:
-      'Autonomous dual-telephony dispatch cut runner acceptance from 14 minutes to under 45 seconds.',
-    ctaLabel: 'Visit Xelfuel',
-    ctaUrl: 'https://xelfuel.ng',
-    techStack:
-      'Next.js 16, React 19, Supabase RLS, n8n, Twilio Voice IVR, NigeriaBulkSMS TTS, Daily.co, Paystack',
-    diagram: 'xelfuel',
-    terminalOutput:
-      'XELFUEL (xelfuel.ng). n8n HMAC webhooks -> Twilio IVR + NigeriaBulkSMS TTS fallback. 95% faster accept.',
     showInTechie: true,
     showInHumanRow: true,
   },
@@ -458,7 +498,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
   {
     id: 'backend',
     label: 'Backend',
-    items: ['FASTAPI', 'NODE.JS', 'NESTJS', 'SQLALCHEMY', 'CELERY', 'EXPRESS'],
+    items: ['FASTAPI', 'NODE.JS', 'NESTJS', 'SQLALCHEMY', 'CELERY', 'SUPABASE'],
   },
   {
     id: 'frontend',
@@ -468,12 +508,12 @@ export const STACK_CATEGORIES: StackCategory[] = [
   {
     id: 'ai',
     label: 'AI & Agents',
-    items: ['AWS BEDROCK', 'OPENAI', 'GEMINI 2.0', 'N8N', 'MCP', 'PGVECTOR'],
+    items: ['AWS BEDROCK', 'OPENAI', 'GEMINI 2.5', 'N8N', 'MCP', 'PGVECTOR'],
   },
   {
     id: 'cloud',
     label: 'Cloud & Edge',
-    items: ['CLOUDFLARE', 'AWS', 'DOCKER', 'POSTGRESQL', 'REDIS', 'SUPABASE'],
+    items: ['CLOUDFLARE', 'AWS', 'DOCKER', 'POSTGRESQL', 'MONGODB', 'REDIS'],
   },
   {
     id: 'web3',

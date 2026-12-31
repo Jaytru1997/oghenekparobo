@@ -366,7 +366,7 @@
 /* SECTION 3: PROJECTS (ISOMETRIC DIAGRAMS) */
 .t-projects {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr);
+  grid-template-columns: minmax(min-content, 0.95fr) minmax(0, 1.25fr);
   align-items: center;
   gap: clamp(28px, 4vw, 64px);
 }
@@ -387,7 +387,7 @@
 .t-proj-btn {
   font-family: var(--head);
   font-weight: 400;
-  font-size: clamp(38px, 4.4vw, 66px);
+  font-size: clamp(28px, 3.2vw, 48px);
   line-height: 0.98;
   text-transform: uppercase;
   color: var(--dim);

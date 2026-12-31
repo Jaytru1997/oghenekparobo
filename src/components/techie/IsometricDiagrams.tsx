@@ -1,7 +1,14 @@
 import React from 'react'
 
 interface IsometricDiagramProps {
-  variant: 'competelligence' | 'auditelligence' | 'xelfuel' | 'japar' | 'aetherflow'
+  variant:
+    | 'runwise'
+    | 'hub'
+    | 'xelfuel'
+    | 'competelligence'
+    | 'auditelligence'
+    | 'japar'
+    | 'aetherflow'
 }
 
 /** Shared isometric base tile helper */
@@ -87,6 +94,123 @@ const ArrowDef: React.FC = () => (
 )
 
 export const IsometricDiagram: React.FC<IsometricDiagramProps> = ({ variant }) => {
+  if (variant === 'runwise') {
+    return (
+      <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="RunWise multi-tenant enterprise ERP architecture">
+        <ArrowDef />
+        <line x1="186" y1="224" x2="290" y2="224" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="188" x2="508" y2="128" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="262" x2="508" y2="322" stroke="#9a9590" strokeWidth="3" strokeDasharray="10 8" className="iso-flow-slow" markerEnd="url(#isoArrowDim)" />
+
+        {/* 3-TIER GATING (left) */}
+        <g>
+          <IsoTile cx={126} cy={224} rx={86} ry={48} />
+          {[14, 7, 0].map((dy, i) => (
+            <polygon
+              key={i}
+              points={`126,${182 + dy} 172,${208 + dy} 126,${234 + dy} 80,${208 + dy}`}
+              fill={i === 2 ? '#f7f5f2' : '#cfcbc5'}
+              stroke="#111"
+              strokeWidth="2"
+            />
+          ))}
+          <circle cx="126" cy="208" r="5" fill="#d0312d" />
+        </g>
+
+        {/* NEXT.JS 16 ERP (center) */}
+        <g>
+          <IsoTile cx={354} cy={224} rx={96} ry={54} />
+          <polygon points="354,166 416,202 354,238 292,202" fill="#d0312d" stroke="#111" strokeWidth="2.2" />
+          <polygon points="292,202 354,238 354,262 292,226" fill="#9c211e" stroke="#111" strokeWidth="1.5" />
+          <polygon points="416,202 354,238 354,262 416,226" fill="#b72a26" stroke="#111" strokeWidth="1.5" />
+          <polygon points="334,198 354,186 374,198 354,210" fill="#fff" />
+        </g>
+
+        {/* SUPABASE RLS (top right) */}
+        <g>
+          <IsoTile cx={562} cy={120} rx={88} ry={48} />
+          <path d="M518,74 L518,120 A44,20 0 0,0 606,120 L606,74 Z" fill="#e8e6e1" stroke="#111" strokeWidth="2" />
+          <ellipse cx="562" cy="74" rx="44" ry="20" fill="#f7f5f2" stroke="#111" strokeWidth="2" />
+          <ellipse cx="562" cy="74" rx="18" ry="8" fill="none" stroke="#d0312d" strokeWidth="2.2" />
+        </g>
+
+        {/* GEMINI 2.5 BI (bottom right) */}
+        <g>
+          <IsoTile cx={562} cy={340} rx={88} ry={48} />
+          <polygon points="562,292 612,320 562,348 512,320" fill="#f2f0ec" stroke="#111" strokeWidth="2" />
+          <polyline points="532,322 548,312 562,324 584,308" fill="none" stroke="#1b1918" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="584" cy="308" r="4" fill="#d0312d" />
+        </g>
+
+        <IsoLabel x={26} y={316} title="3-TIER GATING" sub="Company -> Outlet -> Role" />
+        <IsoLabel x={282} y={322} title="NEXT.JS 16 ERP" sub="9 Modules · EMR · POS" />
+        <IsoLabel x={488} y={56} title="SUPABASE RLS" sub="Realtime CDC + ledgers" />
+        <IsoLabel x={486} y={425} title="GEMINI 2.5 BI" sub="30/90/180d forecasts" />
+      </svg>
+    )
+  }
+
+  if (variant === 'hub') {
+    return (
+      <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="Lesous Business Hub multi-tenant storefront architecture">
+        <ArrowDef />
+        <line x1="184" y1="220" x2="310" y2="148" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="435" y1="150" x2="532" y2="206" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="184" y1="278" x2="310" y2="348" stroke="#9a9590" strokeWidth="3" strokeDasharray="10 8" className="iso-flow-slow" markerEnd="url(#isoArrowDim)" />
+
+        {/* NEXT 16 PROXY (left) */}
+        <g>
+          <IsoTile cx={128} cy={248} rx={86} ry={48} />
+          <polygon points="128,200 180,230 128,260 76,230" fill="#f5f3ef" stroke="#111" strokeWidth="2.4" />
+          <polygon points="128,208 166,230 128,252 90,230" fill="#1d1b19" />
+          <line x1="104" y1="230" x2="152" y2="230" stroke="#d0312d" strokeWidth="3" />
+          <circle cx="128" cy="230" r="5" fill="#fff" />
+        </g>
+
+        {/* HUB STUDIO (top center) */}
+        <g>
+          <IsoTile cx={375} cy={135} rx={96} ry={54} />
+          <polygon points="375,86 432,116 375,148 318,116" fill="#f3f1ed" stroke="#111" strokeWidth="2" />
+          <polygon points="375,30 432,60 375,92 318,60" fill="#d0312d" stroke="#111" strokeWidth="2.2" />
+          <polygon points="318,60 375,92 375,108 318,76" fill="#9c211e" stroke="#111" strokeWidth="1.5" />
+          <polygon points="432,60 375,92 375,108 432,76" fill="#b72a26" stroke="#111" strokeWidth="1.5" />
+          <rect x="364" y="54" width="22" height="14" rx="2" fill="#fff" />
+        </g>
+
+        {/* RUNWISE SYNC (right) */}
+        <g>
+          <IsoTile cx={578} cy={248} rx={96} ry={54} />
+          {[
+            [548, 226],
+            [598, 214],
+            [562, 260],
+          ].map(([x, y], i) => (
+            <polygon
+              key={i}
+              points={`${x},${y - 16} ${x + 28},${y} ${x},${y + 16} ${x - 28},${y}`}
+              fill={i === 1 ? '#d0312d' : '#f2f0ec'}
+              stroke="#111"
+              strokeWidth="2"
+            />
+          ))}
+        </g>
+
+        {/* MONGODB 9 (bottom center) */}
+        <g>
+          <IsoTile cx={375} cy={365} rx={96} ry={54} />
+          <path d="M325,305 L325,365 A50,24 0 0,0 425,365 L425,305 Z" fill="#e8e6e1" stroke="#111" strokeWidth="2" />
+          <ellipse cx="375" cy="305" rx="50" ry="24" fill="#f7f5f2" stroke="#111" strokeWidth="2" />
+          <ellipse cx="375" cy="305" rx="22" ry="10" fill="none" stroke="#1b1918" strokeWidth="2.4" />
+        </g>
+
+        <IsoLabel x={28} y={338} title="NEXT 16 PROXY" sub="Custom domain + IndexNow" />
+        <IsoLabel x={492} y={84} title="HUB STUDIO" sub="30 templates · WhatsApp cart" />
+        <IsoLabel x={582} y={346} title="RUNWISE SYNC" sub="AES-256 + HMAC-v2" align="middle" />
+        <IsoLabel x={486} y={425} title="MONGODB 9" sub="Analytics + AI budget caps" />
+      </svg>
+    )
+  }
+
   if (variant === 'competelligence') {
     return (
       <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="Competelligence LMS architecture">
@@ -268,10 +392,10 @@ export const IsometricDiagram: React.FC<IsometricDiagramProps> = ({ variant }) =
           ))}
         </g>
 
-        <IsoLabel x={256} y={142} title="N8N ENGINE" sub="HMAC order webhooks" align="end" />
-        <IsoLabel x={378} y={64} title="TWILIO IVR" sub="Primary voice robot call" />
+        <IsoLabel x={256} y={142} title="N8N + XELWALLET" sub="Depot sub-accounts + NRS QR" align="end" />
+        <IsoLabel x={378} y={64} title="TWILIO IVR" sub="Primary voice robot" />
         <IsoLabel x={198} y={422} title="TTS FALLBACK" sub="NigeriaBulkSMS + SMS" />
-        <IsoLabel x={578} y={420} title="XELRUNNER" sub="<45s order acceptance" align="middle" />
+        <IsoLabel x={578} y={420} title="XELRUNNER" sub="<45s · Sturges pump rates" align="middle" />
       </svg>
     )
   }
