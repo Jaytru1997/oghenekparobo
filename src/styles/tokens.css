@@ -1,0 +1,29 @@
+:root {
+  color-scheme: dark;
+  --ink: #0b0b0b;
+  --paper: #ffffff;
+  --bone: #eceae4;
+  --red: #d0312d;
+  --eye-red: #e0402f;
+  --ash: #c4c1bd;
+  --mute: #a39e98;
+  --dim: #77736f;
+  --edge: #34302d;
+  --panel: #141312;
+  --head: "Helvetica Compressed", "Anton", Impact, sans-serif;
+  --body: "Hanken Grotesk", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --rail: 96px;
+  --nav: 96px;
+  --term: 150px;
+  --pad: 40px;
+}
+
+@media (max-width: 900px) {
+  :root {
+    --rail: 0px;
+    --nav: 76px;
+    --term: 52px;
+    --pad: 20px;
+  }
+}

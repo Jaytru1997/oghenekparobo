@@ -1,0 +1,346 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 16px;
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font: 400 17px/1.5 var(--body);
+  background: var(--ink);
+  color: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+}
+
+/* Signature Hanging Bookmark Crest Logo */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--body);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.logo-crest {
+  position: relative;
+  width: 58px;
+  height: 76px;
+  background: var(--ink);
+  border-radius: 0 0 14px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 8px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.logo-crest.on-dark {
+  background: var(--ink);
+  border: 1px solid #22201e;
+  border-top: 0;
+}
+
+.logo-crest img {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.logo-crest-cap {
+  margin-top: 2px;
+  width: 48px;
+  text-align: center;
+  font-family: var(--body);
+  font-size: 5.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--paper);
+  line-height: 1.1;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  padding-top: 3px;
+}
+
+.logo-crest-tag {
+  display: inline-block;
+  margin-top: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 4.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 1px 4px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+/* Signature Pill Button (.btn) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 58px;
+  padding: 6px 28px 6px 7px;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    box-shadow 0.22s ease;
+  user-select: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn .chip {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.22s ease,
+    color 0.22s ease;
+}
+
+.btn:hover .chip {
+  transform: scale(1.06);
+}
+
+.btn.is-red {
+  background: var(--red);
+  color: var(--paper);
+  border: 1px solid var(--red);
+}
+
+.btn.is-red .chip {
+  background: var(--paper);
+  color: var(--red);
+}
+
+.btn.is-red:hover {
+  background: #b92824;
+  border-color: #b92824;
+}
+
+.btn.is-white {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper);
+}
+
+.btn.is-white .chip {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn.is-white:hover {
+  background: var(--bone);
+}
+
+.btn.is-outline-light {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid #9f9a95;
+}
+
+.btn.is-outline-light .chip {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn.is-outline-light .chip.is-red-chip {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.btn.is-outline-light:hover {
+  border-color: var(--ink);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+
+.btn.is-outline-dark {
+  background: var(--ink);
+  color: var(--paper);
+  border: 1px solid var(--dim);
+}
+
+.btn.is-outline-dark .chip {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.btn.is-outline-dark .chip.is-red-chip {
+  background: var(--red);
+  color: var(--paper);
+}
+
+.btn.is-outline-dark:hover {
+  border-color: var(--paper);
+  background: var(--panel);
+}
+
+.btn.is-compact {
+  height: 50px;
+  padding: 5px 22px 5px 6px;
+  font-size: 15px;
+  gap: 11px;
+}
+
+.btn.is-compact .chip {
+  width: 38px;
+  height: 38px;
+}
+
+/* Simple solid pill button (top nav "Book me") */
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 48px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-family: var(--body);
+  font-weight: 700;
+  font-size: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.nav-pill:hover {
+  transform: translateY(-1px);
+  background: var(--bone);
+}
+
+/* Animated Face Wrapper */
+.anim-face {
+  position: relative;
+  aspect-ratio: 756 / 1024;
+  user-select: none;
+  pointer-events: auto;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.anim-face-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.anim-face-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.anim-face-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Subtle screen-reader only */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@keyframes blinkCursor {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
