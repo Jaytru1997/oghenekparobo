@@ -176,7 +176,7 @@ export const ROLE_BANDS: RoleBand[] = [
 
 export const BIO_COPY = {
   manifesto:
-    'My work sits where full-stack engineering, multi-LLM AI, edge automation and Web3 protocols meet. I care about clean code, but I care more about shipping resilient software that holds up when real traffic hits.',
+    'My journey runs from Medical Biochemistry to Cryptography, AI and distributed systems — building at Lesous Technology, consulting globally, training teams like Transcorp Nigeria, and mentoring young builders across Africa and the Diaspora.',
   punchline: 'We fit laugh, but the architecture must still make sense.',
 } as const
 
@@ -533,19 +533,19 @@ export const PROJECTS: ProjectItem[] = [
 
 export const TALK_TOPICS: TalkTopic[] = [
   {
-    title: 'Multi-LLM parity & failover across AWS Bedrock and OpenAI',
+    title: 'Building world-class technology from Africa for the global stage',
     topic: 'Keynote',
   },
   {
-    title: 'Event-driven n8n automation with Twilio IVR & TTS voice fallback',
+    title: 'AI, cryptography and engineering trust into the systems of tomorrow',
     topic: 'Keynote',
   },
   {
-    title: 'O(1) enterprise architectures & SHA-256 WORM audit ledgers',
+    title: 'From science to software: unconventional paths into high-impact engineering',
     topic: 'Keynote',
   },
   {
-    title: 'Cloudflare EdgeAI: Workers, Vectorize RAG & MCP tool servers',
+    title: 'Leading with vision: digital transformation, corporate IT and purposeful innovation',
     topic: 'Keynote',
   },
 ]

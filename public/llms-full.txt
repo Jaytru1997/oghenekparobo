@@ -16,7 +16,19 @@
 
 ## Summary
 
-Oghenekparobo Onosemuode is a Full-Stack Software Engineer focused on building resilient, production-grade web applications, multi-LLM AI platforms, event-driven automation pipelines, and Web3 protocols. His work spans multi-tenant enterprise ERP and SaaS products built at Lesous Technology LTD, high-assurance enterprise compliance and LMS platforms delivered for HD Solutions, AI semantic matchmaking for Japar Org (UK), open-source React/TypeScript tooling, and multi-chain EVM/Solana settlement infrastructure.
+Oghenekparobo Onosemuode is a Full-Stack Software Engineer, certified Software Engineer, and founder of Lesous Technology LTD (https://lesous.ng). He holds a BSc in Medical Biochemistry and is currently pursuing a Master's in Cryptography. Globally recognized across Crypto, Web3, AgriTech, and FinTech hackathons, he consults as a top 1% AI and Distributed Systems Engineer at RocketDevs, delivers corporate IT training and systems design consulting for organizations including Transcorp Nigeria, serves as Director of Media at The True Worshipers Nation Church, and mentors emerging tech talent across Nigeria and the Diaspora.
+
+- Education & Credentials: BSc in Medical Biochemistry · Master's in Cryptography (in view) · Certified Software Engineer
+- Honors & Consulting: Multiple global hackathon awards (Crypto, Web3, AgriTech, FinTech) · Top 1% AI & Distributed Systems Engineer at RocketDevs
+- Leadership & Training: Founder, Lesous Technology LTD · Director of Media, The True Worshipers Nation Church · Corporate IT trainer (including Transcorp Nigeria)
+- Personal: Married to DTh. (Mrs.) Anita Onosemuode; father to Machshevet-El Efemena Oghenekparobo.
+
+## Speaking & Keynote Themes
+
+- Building world-class technology from Africa for the global stage
+- AI, cryptography and engineering trust into the systems of tomorrow
+- From science to software: unconventional paths into high-impact engineering
+- Leading with vision: digital transformation, corporate IT and purposeful innovation
 
 ---
 
