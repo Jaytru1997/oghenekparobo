@@ -388,19 +388,24 @@
 }
 
 .roles-sticky {
+  --slicer-h: calc(100dvh - var(--nav));
+  --band-h: calc(var(--slicer-h) / 3);
+  --face-h: min(calc(var(--slicer-h) * 0.94), 46vw);
+  --face-w: calc(var(--face-h) * 0.73828125);
+  --face-top: calc((var(--slicer-h) - var(--face-h)) / 2);
   position: sticky;
-  top: 0;
-  height: 100vh;
-  height: 100dvh;
+  top: var(--nav);
+  height: var(--slicer-h);
   width: 100%;
   display: grid;
-  grid-template-rows: repeat(3, 1fr);
+  grid-template-rows: repeat(3, var(--band-h));
   overflow: hidden;
 }
 
 .role-band {
   position: relative;
   width: 100%;
+  height: var(--band-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -436,7 +441,7 @@
 .role-word {
   font-family: var(--head);
   font-weight: 400;
-  font-size: clamp(62px, 12.2vw, 198px);
+  font-size: clamp(50px, 10.5vw, 176px);
   line-height: 0.88;
   text-transform: uppercase;
   letter-spacing: 0.005em;
@@ -469,42 +474,40 @@
 
 .role-slice-slot {
   position: relative;
-  height: 100%;
-  width: clamp(220px, 34vw, 490px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  width: var(--face-w);
+  height: var(--band-h);
   flex-shrink: 0;
   z-index: 2;
   will-change: transform;
 }
 
 .role-slice-inner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 300%;
-  flex-shrink: 0;
+  position: absolute;
+  left: 0;
+  width: var(--face-w);
+  height: var(--face-h);
+  display: block;
 }
 
 .role-slice-inner .anim-face {
+  width: 100%;
   height: 100%;
-  width: auto;
-  max-width: 100%;
+  max-width: none;
 }
 
 .role-band[data-slice='top'] .role-slice-inner {
-  transform: translateY(33.333%);
+  top: var(--face-top);
+  transform: none;
 }
 
 .role-band[data-slice='mid'] .role-slice-inner {
-  transform: translateY(0%);
+  top: calc(var(--face-top) - var(--band-h));
+  transform: none;
 }
 
 .role-band[data-slice='bottom'] .role-slice-inner {
-  transform: translateY(-33.333%);
+  top: calc(var(--face-top) - var(--band-h) * 2);
+  transform: none;
 }
 
 .role-hint {
@@ -529,16 +532,19 @@
     height: auto;
   }
   .roles-sticky {
+    --slicer-h: 480px;
+    --band-h: 160px;
+    --face-h: min(440px, 48vw / 0.73828125);
+    --face-w: calc(var(--face-h) * 0.73828125);
+    --face-top: calc((var(--slicer-h) - var(--face-h)) / 2);
     position: relative;
-    height: auto;
-    grid-template-rows: repeat(3, 180px);
+    top: 0;
+    height: var(--slicer-h);
+    grid-template-rows: repeat(3, var(--band-h));
   }
   .role-text {
     flex-direction: column;
     gap: 2px;
-  }
-  .role-slice-slot {
-    width: 150px;
   }
   .role-hint {
     display: none;

@@ -82,7 +82,7 @@ export const HumanView: React.FC<HumanViewProps> = ({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia()
 
-      // Desktop 3-band Face Slicer scrub
+      // Desktop 3-band Face Slicer scrub with locked alignment hold plateau
       mm.add('(min-width: 769px)', () => {
         const bands = gsap.utils.toArray<HTMLElement>('.role-band')
         const tl = gsap.timeline({
@@ -90,7 +90,7 @@ export const HumanView: React.FC<HumanViewProps> = ({
             trigger: '.roles-wrap',
             start: 'top top',
             end: 'bottom bottom',
-            scrub: 0.7,
+            scrub: 0.5,
           },
         })
 
@@ -99,25 +99,29 @@ export const HumanView: React.FC<HumanViewProps> = ({
           const slice = band.querySelector('.role-slice-slot')
           const tail = band.querySelector('.role-tail')
           const dir = i % 2 === 0 ? -1 : 1
+          const startAt = i * 0.08
           tl.fromTo(
             text,
-            { xPercent: dir * 65 },
-            { xPercent: 0, ease: 'power2.out', duration: 0.8 },
-            i * 0.25,
+            { xPercent: dir * 32 },
+            { xPercent: 0, ease: 'power2.out', duration: 0.45 },
+            startAt,
           )
           tl.fromTo(
             slice,
-            { xPercent: -dir * 95 },
-            { xPercent: 0, ease: 'power2.out', duration: 0.8 },
-            i * 0.25,
+            { xPercent: -dir * 55 },
+            { xPercent: 0, ease: 'power2.out', duration: 0.45 },
+            startAt,
           )
           tl.fromTo(
             tail,
-            { x: 26, opacity: 0 },
-            { x: 0, opacity: 1, ease: 'power2.out', duration: 0.5 },
-            i * 0.25 + 0.35,
+            { x: 20, opacity: 0 },
+            { x: 0, opacity: 1, ease: 'power2.out', duration: 0.35 },
+            startAt + 0.12,
           )
         })
+
+        // Hold all 3 bands locked at exact xPercent: 0 through the second half
+        tl.to({}, { duration: 0.55 })
       })
 
       // Bio word-by-word scroll reveal
