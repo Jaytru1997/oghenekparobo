@@ -113,7 +113,7 @@
 .human-nav-left {
   display: flex;
   align-items: center;
-  gap: 44px;
+  gap: clamp(20px, 2.5vw, 36px);
   pointer-events: auto;
   height: 100%;
 }
@@ -130,7 +130,7 @@
 .human-nav-links {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: clamp(16px, 1.8vw, 26px);
   font-size: 15px;
   font-weight: 700;
   color: var(--ink);
@@ -140,7 +140,12 @@
 .human-nav-links a {
   position: relative;
   padding: 6px 0;
-  transition: opacity 0.2s ease;
+  transition: opacity 0.2s ease, color 0.24s ease;
+}
+
+.human-nav:not(.is-scrolled) .human-nav-links .is-over-photo {
+  color: var(--paper);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
 }
 
 .human-nav-links button:hover,

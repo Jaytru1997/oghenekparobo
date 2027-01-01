@@ -207,11 +207,38 @@ export const HumanView: React.FC<HumanViewProps> = ({
       )
     }, rootRef)
 
-    const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 260)
+    const updateNavContrast = () => {
+      const root = rootRef.current
+      if (!root) return
+      const photo = root.querySelector<HTMLElement>('.h-hero-right')
+      const items = root.querySelectorAll<HTMLElement>(
+        '.human-nav-links button, .human-nav-links a',
+      )
+      if (!photo || window.innerWidth <= 900) {
+        items.forEach((el) => el.classList.remove('is-over-photo'))
+        return
+      }
+      const photoLeft = photo.getBoundingClientRect().left
+      items.forEach((el) => {
+        const rect = el.getBoundingClientRect()
+        const overPhoto = rect.left + rect.width * 0.35 >= photoLeft
+        el.classList.toggle('is-over-photo', overPhoto)
+      })
+    }
+
+    updateNavContrast()
+    window.addEventListener('resize', updateNavContrast, { passive: true })
+    document.fonts?.ready.then(updateNavContrast)
+
+    const refreshId = window.setTimeout(() => {
+      ScrollTrigger.refresh()
+      updateNavContrast()
+    }, 260)
 
     return () => {
       window.clearTimeout(refreshId)
       window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', updateNavContrast)
       gsap.ticker.remove(raf)
       ctx.revert()
       lenis.destroy()
