@@ -1320,22 +1320,52 @@
 }
 
 .fret-lines span {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
   border-right: 2px solid rgba(196, 193, 189, 0.2);
+}
+
+.fret-lines span.is-nut {
+  border-right: 4px solid rgba(236, 234, 228, 0.72);
+}
+
+.fret-inlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(236, 234, 228, 0.1);
+  transform: translate(-50%, -50%);
+}
+
+.fret-num {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  color: rgba(196, 193, 189, 0.42);
 }
 
 .fret-string-row {
   position: relative;
-  display: flex;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  align-items: stretch;
   width: 100%;
   flex: 1;
-  cursor: pointer;
 }
 
 .fret-wire {
   position: absolute;
+  top: 50%;
   left: 0;
   right: 0;
+  transform: translateY(-50%);
   background: linear-gradient(180deg, #e7e3dc 0%, #99938c 100%);
   pointer-events: none;
   transition: background-color 0.08s ease, box-shadow 0.08s ease;
@@ -1346,26 +1376,79 @@
   box-shadow: 0 0 14px rgba(208, 49, 45, 0.85);
 }
 
-.fret-note-badge {
+.fret-cell {
   position: relative;
   z-index: 2;
-  margin-left: 28px;
-  padding: 3px 10px;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.fret-note-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: 999px;
   background: #23201e;
   border: 1px solid #3c3734;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11.5px;
   color: var(--ash);
+  transition: background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
 }
 
-.fret-string-row.is-plucked .fret-note-badge {
+.fret-note-badge small {
+  font-size: 10px;
+  opacity: 0.65;
+}
+
+.fret-cell.is-hit .fret-note-badge {
   background: var(--red);
   border-color: var(--red);
   color: var(--paper);
 }
 
+.fret-hit-note {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ash);
+  background: rgba(20, 19, 18, 0.82);
+  border: 1px solid rgba(196, 193, 189, 0.25);
+  opacity: 0;
+  transform: scale(0.88);
+  transition: opacity 0.1s ease, transform 0.1s ease, background-color 0.08s ease, border-color 0.08s ease, color 0.08s ease;
+}
+
+.fret-cell:hover .fret-hit-note {
+  opacity: 0.85;
+  transform: scale(1);
+}
+
+.fret-cell.is-hit .fret-hit-note {
+  opacity: 1;
+  transform: scale(1.06);
+  color: var(--paper);
+  background: var(--red);
+  border-color: var(--red);
+  box-shadow: 0 0 14px rgba(208, 49, 45, 0.7);
+}
+
 @media (max-width: 768px) {
+  .fret-lines,
+  .fret-string-row {
+    grid-template-columns: repeat(7, 1fr);
+  }
+  .fret-lines span.is-desktop-only,
+  .fret-cell.is-desktop-only,
+  .fret-note-badge small {
+    display: none;
+  }
   .piano-white.is-desktop-only,
   .piano-black.is-desktop-only,
   .piano-kbd {

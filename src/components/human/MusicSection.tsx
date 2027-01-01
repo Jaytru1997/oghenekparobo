@@ -38,25 +38,49 @@ const BLACK_KEYS: PianoKeyDef[] = [
 
 const ALL_KEYS = [...WHITE_KEYS, ...BLACK_KEYS]
 
-const GUITAR_STRINGS = [
-  { id: 'g-e4', note: 'e4 (J)', code: 'KeyJ', freq: 329.63, thick: 1.5 },
-  { id: 'g-b3', note: 'B3 (H)', code: 'KeyH', freq: 246.94, thick: 2 },
-  { id: 'g-g3', note: 'G3 (G)', code: 'KeyG', freq: 196.0, thick: 2.5 },
-  { id: 'g-d3', note: 'D3 (F)', code: 'KeyF', freq: 146.83, thick: 3.2 },
-  { id: 'g-a2', note: 'A2 (D)', code: 'KeyD', freq: 110.0, thick: 4 },
-  { id: 'g-e2', note: 'E2 (A)', code: 'KeyA', freq: 82.41, thick: 4.8 },
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'] as const
+const FRET_COUNT = 10
+const INLAY_FRETS = new Set([3, 5, 7, 9])
+
+function midiToNote(midi: number): string {
+  const octave = Math.floor(midi / 12) - 1
+  return `${NOTE_NAMES[midi % 12]}${octave}`
+}
+
+function fretFreq(baseFreq: number, fret: number): number {
+  return baseFreq * Math.pow(2, fret / 12)
+}
+
+interface StringDef {
+  id: string
+  note: string
+  shortcut: string
+  code: string
+  midi: number
+  freq: number
+  thick: number
+}
+
+const GUITAR_STRINGS: StringDef[] = [
+  { id: 'g-e4', note: 'e4', shortcut: 'J', code: 'KeyJ', midi: 64, freq: 329.63, thick: 1.5 },
+  { id: 'g-b3', note: 'B3', shortcut: 'H', code: 'KeyH', midi: 59, freq: 246.94, thick: 2 },
+  { id: 'g-g3', note: 'G3', shortcut: 'G', code: 'KeyG', midi: 55, freq: 196.0, thick: 2.5 },
+  { id: 'g-d3', note: 'D3', shortcut: 'F', code: 'KeyF', midi: 50, freq: 146.83, thick: 3.2 },
+  { id: 'g-a2', note: 'A2', shortcut: 'D', code: 'KeyD', midi: 45, freq: 110.0, thick: 4 },
+  { id: 'g-e2', note: 'E2', shortcut: 'A', code: 'KeyA', midi: 40, freq: 82.41, thick: 4.8 },
 ]
 
-const BASS_STRINGS = [
-  { id: 'b-g2', note: 'G2 (F)', code: 'KeyF', freq: 98.0, thick: 3.5 },
-  { id: 'b-d2', note: 'D2 (D)', code: 'KeyD', freq: 73.42, thick: 4.5 },
-  { id: 'b-a1', note: 'A1 (S)', code: 'KeyS', freq: 55.0, thick: 5.5 },
-  { id: 'b-e1', note: 'E1 (A)', code: 'KeyA', freq: 41.2, thick: 6.5 },
+const BASS_STRINGS: StringDef[] = [
+  { id: 'b-g2', note: 'G2', shortcut: 'F', code: 'KeyF', midi: 43, freq: 98.0, thick: 3.5 },
+  { id: 'b-d2', note: 'D2', shortcut: 'D', code: 'KeyD', midi: 38, freq: 73.42, thick: 4.5 },
+  { id: 'b-a1', note: 'A1', shortcut: 'S', code: 'KeyS', midi: 33, freq: 55.0, thick: 5.5 },
+  { id: 'b-e1', note: 'E1', shortcut: 'A', code: 'KeyA', midi: 28, freq: 41.2, thick: 6.5 },
 ]
 
 export const MusicSection: React.FC = () => {
   const [instrument, setInstrument] = useState<InstrumentType>('keyboard')
   const [activeIds, setActiveIds] = useState<Set<string>>(new Set())
+  const [activeFrets, setActiveFrets] = useState<Set<string>>(new Set())
   const [isPointerDown, setIsPointerDown] = useState(false)
   const [isMobile, setIsMobile] = useState(
     () => typeof window !== 'undefined' && window.innerWidth <= 768,
@@ -71,20 +95,34 @@ export const MusicSection: React.FC = () => {
   }, [])
 
   const triggerNote = useCallback(
-    (id: string, freq: number) => {
+    (id: string, freq: number, fretKey?: string) => {
       playNote(freq, instrument)
       setActiveIds((prev) => {
         const next = new Set(prev)
         next.add(id)
         return next
       })
+      if (fretKey) {
+        setActiveFrets((prev) => {
+          const next = new Set(prev)
+          next.add(fretKey)
+          return next
+        })
+      }
       window.setTimeout(() => {
         setActiveIds((prev) => {
           const next = new Set(prev)
           next.delete(id)
           return next
         })
-      }, 220)
+        if (fretKey) {
+          setActiveFrets((prev) => {
+            const next = new Set(prev)
+            next.delete(fretKey)
+            return next
+          })
+        }
+      }, 240)
     },
     [instrument],
   )
@@ -101,9 +139,18 @@ export const MusicSection: React.FC = () => {
       ) {
         return
       }
-      const match = ALL_KEYS.find((k) => k.code === e.code)
-      if (match) {
-        triggerNote(match.id, match.freq)
+      if (instrument === 'keyboard') {
+        const match = ALL_KEYS.find((k) => k.code === e.code)
+        if (match) triggerNote(match.id, match.freq)
+      } else {
+        const pool = instrument === 'guitar' ? GUITAR_STRINGS : BASS_STRINGS
+        const sMatch = pool.find((s) => s.code === e.code)
+        if (sMatch) {
+          triggerNote(sMatch.id, sMatch.freq, `${sMatch.id}:0`)
+        } else {
+          const kMatch = ALL_KEYS.find((k) => k.code === e.code)
+          if (kMatch) triggerNote(kMatch.id, kMatch.freq)
+        }
       }
     }
 
@@ -115,7 +162,7 @@ export const MusicSection: React.FC = () => {
       window.removeEventListener('keydown', onKeyDown)
       window.removeEventListener('pointerup', onPointerUp)
     }
-  }, [triggerNote])
+  }, [triggerNote, instrument])
 
   const whiteCount = isMobile ? 7 : 10
   const strings = instrument === 'guitar' ? GUITAR_STRINGS : BASS_STRINGS
@@ -217,29 +264,64 @@ export const MusicSection: React.FC = () => {
         <div
           className="fretboard"
           role="application"
-          aria-label={`Playable ${instrument} strings`}
+          aria-label={`Playable ${instrument} fretboard`}
           onPointerDown={() => setIsPointerDown(true)}
           onPointerLeave={() => setIsPointerDown(false)}
         >
           <div className="fret-lines" aria-hidden="true">
-            {Array.from({ length: 10 }).map((_, i) => (
-              <span key={i} />
+            {Array.from({ length: FRET_COUNT }).map((_, fret) => (
+              <span
+                key={fret}
+                className={`${fret === 0 ? 'is-nut' : ''} ${
+                  fret >= 7 ? 'is-desktop-only' : ''
+                }`}
+              >
+                {INLAY_FRETS.has(fret) && <i className="fret-inlay" />}
+                <em className="fret-num">{fret === 0 ? 'OPEN' : fret}</em>
+              </span>
             ))}
           </div>
+
           {strings.map((s) => (
-            <button
+            <div
               key={s.id}
-              type="button"
               className={`fret-string-row ${activeIds.has(s.id) ? 'is-plucked' : ''}`}
-              onPointerDown={() => triggerNote(s.id, s.freq)}
-              onPointerEnter={() => {
-                if (isPointerDown) triggerNote(s.id, s.freq)
-              }}
-              aria-label={`Pluck ${instrument} string ${s.note}`}
             >
               <span className="fret-wire" style={{ height: `${s.thick}px` }} />
-              <span className="fret-note-badge">{s.note}</span>
-            </button>
+              {Array.from({ length: FRET_COUNT }).map((_, fret) => {
+                const fretKey = `${s.id}:${fret}`
+                const noteLabel = midiToNote(s.midi + fret)
+                const freq = fretFreq(s.freq, fret)
+                const isHit = activeFrets.has(fretKey)
+                return (
+                  <button
+                    key={fretKey}
+                    type="button"
+                    data-fret={fret}
+                    className={`fret-cell ${fret === 0 ? 'is-open' : ''} ${
+                      fret >= 7 ? 'is-desktop-only' : ''
+                    } ${isHit ? 'is-hit' : ''}`}
+                    onPointerDown={(e) => {
+                      e.stopPropagation()
+                      setIsPointerDown(true)
+                      triggerNote(s.id, freq, fretKey)
+                    }}
+                    onPointerEnter={() => {
+                      if (isPointerDown) triggerNote(s.id, freq, fretKey)
+                    }}
+                    aria-label={`${instrument} string ${s.note} fret ${fret} (${noteLabel})`}
+                  >
+                    {fret === 0 ? (
+                      <span className="fret-note-badge">
+                        {s.note} <small>{s.shortcut}</small>
+                      </span>
+                    ) : (
+                      <span className="fret-hit-note">{noteLabel}</span>
+                    )}
+                  </button>
+                )
+              })}
+            </div>
           ))}
         </div>
       )}

@@ -128,7 +128,9 @@ export const AnimatedFace: React.FC<AnimatedFaceProps> = ({
           ? { opacity: 1, zIndex: 2 }
           : { opacity: 0, pointerEvents: 'none' }
 
-  const loupeBorderPx = (loupeRadiusPct / 100) * 100
+  const loupeCx = (loupe.x / 100) * vw
+  const loupeCy = (loupe.y / 100) * vh
+  const loupeR = (loupeRadiusPct / 100) * (Math.hypot(vw, vh) / Math.SQRT2)
 
   return (
     <div
@@ -251,17 +253,16 @@ export const AnimatedFace: React.FC<AnimatedFaceProps> = ({
       {mode === 'loupe' && (
         <svg
           className="anim-face-svg"
-          viewBox="0 0 100 100"
-          preserveAspectRatio="none"
+          viewBox={`0 0 ${vw} ${vh}`}
+          preserveAspectRatio="xMidYMid meet"
           style={{ zIndex: 5 }}
         >
           <circle
-            cx={loupe.x}
-            cy={loupe.y}
-            r={loupeBorderPx * 0.99}
+            cx={loupeCx}
+            cy={loupeCy}
+            r={loupeR}
             fill="none"
             stroke="#ffffff"
-            strokeWidth="0.65"
             vectorEffect="non-scaling-stroke"
             style={{
               strokeWidth: '2.2px',

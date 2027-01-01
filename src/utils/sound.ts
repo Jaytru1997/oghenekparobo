@@ -196,8 +196,8 @@ export function playNote(freq: number, instrument: InstrumentType): void {
     return
   }
 
-  // Bass: deep punchy low-end an octave lower
-  const bassFreq = freq > 160 ? freq * 0.5 : freq
+  // Bass: deep punchy low-end (only drop high keyboard notes so fretted bass strings ascend smoothly)
+  const bassFreq = freq >= 240 ? freq * 0.5 : freq
   const osc = ctx.createOscillator()
   const sub = ctx.createOscillator()
   const filter = ctx.createBiquadFilter()
