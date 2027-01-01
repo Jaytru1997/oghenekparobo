@@ -5,6 +5,9 @@ interface IsometricDiagramProps {
     | 'runwise'
     | 'hub'
     | 'xelfuel'
+    | 'sabiwaka'
+    | 'sabiwaka-mobile'
+    | 'tcpri'
     | 'competelligence'
     | 'auditelligence'
     | 'japar'
@@ -207,6 +210,177 @@ export const IsometricDiagram: React.FC<IsometricDiagramProps> = ({ variant }) =
         <IsoLabel x={492} y={84} title="HUB STUDIO" sub="30 templates · WhatsApp cart" />
         <IsoLabel x={582} y={346} title="RUNWISE SYNC" sub="AES-256 + HMAC-v2" align="middle" />
         <IsoLabel x={486} y={425} title="MONGODB 9" sub="Analytics + AI budget caps" />
+      </svg>
+    )
+  }
+
+  if (variant === 'sabiwaka') {
+    return (
+      <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="SabiWaka multi-vendor e-commerce and telehealth architecture">
+        <ArrowDef />
+        <line x1="186" y1="224" x2="290" y2="224" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="188" x2="508" y2="128" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="262" x2="508" y2="322" stroke="#9a9590" strokeWidth="3" strokeDasharray="10 8" className="iso-flow-slow" markerEnd="url(#isoArrowDim)" />
+
+        {/* STOREFRONT + CMS (left) */}
+        <g>
+          <IsoTile cx={126} cy={224} rx={86} ry={48} />
+          <polygon points="126,176 178,206 126,236 74,206" fill="#f5f3ef" stroke="#111" strokeWidth="2.4" />
+          <polygon points="126,184 166,206 126,228 86,206" fill="#1d1b19" />
+          <line x1="104" y1="202" x2="146" y2="212" stroke="#d0312d" strokeWidth="3" />
+          <line x1="104" y1="212" x2="136" y2="220" stroke="#a39e98" strokeWidth="2.5" />
+        </g>
+
+        {/* STRIPE / PAYSTACK (center) */}
+        <g>
+          <IsoTile cx={354} cy={224} rx={96} ry={54} />
+          <polygon points="354,166 416,202 354,238 292,202" fill="#d0312d" stroke="#111" strokeWidth="2.2" />
+          <polygon points="292,202 354,238 354,262 292,226" fill="#9c211e" stroke="#111" strokeWidth="1.5" />
+          <polygon points="416,202 354,238 354,262 416,226" fill="#b72a26" stroke="#111" strokeWidth="1.5" />
+          <circle cx="354" cy="202" r="14" fill="none" stroke="#fff" strokeWidth="3" />
+          <circle cx="354" cy="202" r="4" fill="#fff" />
+        </g>
+
+        {/* PRISMA MYSQL (top right) */}
+        <g>
+          <IsoTile cx={562} cy={120} rx={88} ry={48} />
+          <path d="M518,74 L518,120 A44,20 0 0,0 606,120 L606,74 Z" fill="#e8e6e1" stroke="#111" strokeWidth="2" />
+          <ellipse cx="562" cy="74" rx="44" ry="20" fill="#f7f5f2" stroke="#111" strokeWidth="2" />
+          <ellipse cx="562" cy="74" rx="18" ry="8" fill="none" stroke="#1b1918" strokeWidth="2.2" />
+        </g>
+
+        {/* RABBITMQ WORKER (bottom right) */}
+        <g>
+          <IsoTile cx={562} cy={340} rx={88} ry={48} />
+          {[
+            [534, 318],
+            [562, 304],
+            [590, 318],
+          ].map(([x, y], i) => (
+            <polygon
+              key={i}
+              points={`${x},${y - 12} ${x + 22},${y} ${x},${y + 12} ${x - 22},${y}`}
+              fill={i === 1 ? '#d0312d' : '#f2f0ec'}
+              stroke="#111"
+              strokeWidth="2"
+            />
+          ))}
+        </g>
+
+        <IsoLabel x={24} y={316} title="STOREFRONT + CMS" sub="Next 16 · Tiptap" />
+        <IsoLabel x={274} y={322} title="STRIPE / PAYSTACK" sub="Region-routed + Coins" />
+        <IsoLabel x={486} y={56} title="PRISMA MYSQL" sub="Vendors · TOTP 2FA" />
+        <IsoLabel x={476} y={425} title="RABBITMQ WORKER" sub="Daily.co + reminders" />
+      </svg>
+    )
+  }
+
+  if (variant === 'sabiwaka-mobile') {
+    return (
+      <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="SabiWaka Mobile Expo React Native telehealth architecture">
+        <ArrowDef />
+        <line x1="184" y1="224" x2="290" y2="224" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="188" x2="508" y2="128" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="420" y1="262" x2="508" y2="322" stroke="#9a9590" strokeWidth="3" strokeDasharray="10 8" className="iso-flow-slow" markerEnd="url(#isoArrowDim)" />
+
+        {/* EXPO RN APP (left) */}
+        <g>
+          <IsoTile cx={126} cy={224} rx={86} ry={48} />
+          <polygon points="126,166 168,190 126,216 84,192" fill="#f5f3ef" stroke="#111" strokeWidth="2.4" />
+          <polygon points="84,192 126,216 126,246 84,222" fill="#c7c3bd" stroke="#111" strokeWidth="1.5" />
+          <polygon points="168,190 126,216 126,246 168,220" fill="#dad6d0" stroke="#111" strokeWidth="1.5" />
+          <circle cx="126" cy="191" r="6" fill="#d0312d" />
+        </g>
+
+        {/* SECURE API CLIENT (center) */}
+        <g>
+          <IsoTile cx={354} cy={224} rx={96} ry={54} />
+          <polygon points="354,168 414,202 354,236 294,202" fill="#f3f1ed" stroke="#111" strokeWidth="2.4" />
+          <polygon points="354,180 398,202 354,224 310,202" fill="#1e1c1a" />
+          <path d="M342,202 L352,210 L368,194" fill="none" stroke="#d0312d" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+        </g>
+
+        {/* COIN WALLET (top right) */}
+        <g>
+          <IsoTile cx={562} cy={120} rx={88} ry={48} />
+          {[14, 7, 0].map((dy, i) => (
+            <ellipse
+              key={i}
+              cx="562"
+              cy={84 + dy}
+              rx="34"
+              ry="16"
+              fill={i === 0 ? '#d0312d' : '#e6e4df'}
+              stroke="#111"
+              strokeWidth="2"
+            />
+          ))}
+        </g>
+
+        {/* TELEHEALTH (bottom right) */}
+        <g>
+          <IsoTile cx={562} cy={340} rx={88} ry={48} />
+          <polygon points="562,292 612,320 562,348 512,320" fill="#f2f0ec" stroke="#111" strokeWidth="2" />
+          <polygon points="546,312 572,302 572,334 546,324" fill="#1d1b19" />
+          <polygon points="574,312 588,306 588,330 574,324" fill="#d0312d" />
+        </g>
+
+        <IsoLabel x={34} y={316} title="EXPO RN APP" sub="iOS · Android · Biometrics" />
+        <IsoLabel x={274} y={322} title="SECURE API CLIENT" sub="sabiwakanatural.com" />
+        <IsoLabel x={494} y={56} title="COIN WALLET" sub="Stripe + Paystack" />
+        <IsoLabel x={488} y={425} title="TELEHEALTH" sub="Video consultations" />
+      </svg>
+    )
+  }
+
+  if (variant === 'tcpri') {
+    return (
+      <svg className="iso-diagram-svg" viewBox="0 0 700 470" role="img" aria-label="TCPRI executive LMS and QR diploma verification architecture">
+        <ArrowDef />
+        <line x1="184" y1="220" x2="310" y2="148" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="435" y1="150" x2="532" y2="206" stroke="#ffffff" strokeWidth="3.5" strokeDasharray="10 8" className="iso-flow" markerEnd="url(#isoArrow)" />
+        <line x1="184" y1="278" x2="310" y2="348" stroke="#9a9590" strokeWidth="3" strokeDasharray="10 8" className="iso-flow-slow" markerEnd="url(#isoArrowDim)" />
+
+        {/* SCHOLAR PORTAL (left) */}
+        <g>
+          <IsoTile cx={128} cy={248} rx={86} ry={48} />
+          <polygon points="128,200 180,230 128,260 76,230" fill="#f5f3ef" stroke="#111" strokeWidth="2.4" />
+          <polygon points="128,208 166,230 128,252 90,230" fill="#1d1b19" />
+          <polygon points="122,222 140,230 122,238" fill="#d0312d" />
+        </g>
+
+        {/* NEXT 15 + MONGO (top center) */}
+        <g>
+          <IsoTile cx={375} cy={135} rx={96} ry={54} />
+          <polygon points="375,86 432,116 375,148 318,116" fill="#f3f1ed" stroke="#111" strokeWidth="2" />
+          <polygon points="375,30 432,60 375,92 318,60" fill="#d0312d" stroke="#111" strokeWidth="2.2" />
+          <polygon points="318,60 375,92 375,108 318,76" fill="#9c211e" stroke="#111" strokeWidth="1.5" />
+          <polygon points="432,60 375,92 375,108 432,76" fill="#b72a26" stroke="#111" strokeWidth="1.5" />
+          <line x1="358" y1="60" x2="392" y2="60" stroke="#fff" strokeWidth="3.5" strokeLinecap="round" />
+        </g>
+
+        {/* QR DIPLOMAS (right) */}
+        <g>
+          <IsoTile cx={578} cy={248} rx={96} ry={54} />
+          <polygon points="578,196 630,226 578,256 526,226" fill="#f7f5f2" stroke="#111" strokeWidth="2" />
+          <rect x="562" y="212" width="12" height="12" fill="#111" />
+          <rect x="580" y="212" width="12" height="12" fill="#d0312d" />
+          <rect x="562" y="228" width="12" height="12" fill="#111" />
+          <rect x="580" y="228" width="6" height="6" fill="#111" />
+        </g>
+
+        {/* USD / NGN LEDGER (bottom center) */}
+        <g>
+          <IsoTile cx={375} cy={365} rx={96} ry={54} />
+          <path d="M325,305 L325,365 A50,24 0 0,0 425,365 L425,305 Z" fill="#e8e6e1" stroke="#111" strokeWidth="2" />
+          <ellipse cx="375" cy="305" rx="50" ry="24" fill="#f7f5f2" stroke="#111" strokeWidth="2" />
+          <polyline points="350,310 364,300 376,308 398,296" fill="none" stroke="#d0312d" strokeWidth="3" strokeLinecap="round" />
+        </g>
+
+        <IsoLabel x={28} y={338} title="SCHOLAR PORTAL" sub="HD video · Joyride" />
+        <IsoLabel x={492} y={84} title="NEXT 15 + MONGO" sub="Grading + RBAC" />
+        <IsoLabel x={582} y={346} title="QR DIPLOMAS" sub="/verify/[id] live check" align="middle" />
+        <IsoLabel x={486} y={425} title="USD / NGN LEDGER" sub="Stripe + Paystack" />
       </svg>
     )
   }

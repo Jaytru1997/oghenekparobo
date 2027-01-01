@@ -20,7 +20,7 @@ Oghenekparobo Onosemuode is a Full-Stack Software Engineer focused on building r
 
 ---
 
-## Complete Project Portfolio (11 Systems)
+## Complete Project Portfolio (14 Systems)
 
 ### 1. RunWise — Multi-Tenant Enterprise ERP & AI BI SaaS
 - URL: https://runwise.lesous.ng
@@ -113,3 +113,27 @@ Oghenekparobo Onosemuode is a Full-Stack Software Engineer focused on building r
 - Stack: Python, FastAPI, Clean/Hexagonal Architecture, Celery, Redis, Cal.com API v2, PostgreSQL, SQLAlchemy 2.0, Alembic, Docker, AWS Elastic Beanstalk, Pytest
 - Highlights:
   - Built 100% solo from scratch with Celery worker clusters, timezone-aware Cal.com v2 scheduling webhooks, atomic predeploy migration hooks, and sub-30ms API gateway latency.
+
+### 12. SabiWaka — Multi-Vendor Pharmaceutical E-Commerce & Telehealth Platform
+- URL: https://www.sabiwakanatural.com
+- Client: Taghogho Cybernetics (SabiWaka Natural)
+- Stack: Next.js 16.2 (App Router), React 19, TypeScript, Prisma, MySQL/MariaDB, NextAuth.js (with TOTP 2FA via `otplib`), Daily.co WebRTC, Stripe, Paystack, RabbitMQ (`amqplib`), Nodemailer, Tiptap, Cloudinary, PostHog
+- Highlights:
+  - Multi-vendor storefront and catalog management with editorial Tiptap CMS and structured SEO.
+  - Region-routed dual payment gateways (Stripe for US/Global, Paystack for Africa/Nigeria) plus a SabiWaka Coins wallet for telehealth consultations.
+  - Background email worker via RabbitMQ, automated appointment reminder & DB heartbeat crons, and PostHog analytics.
+
+### 13. SabiWaka Mobile — Cross-Platform iOS & Android Telehealth App
+- Client: Taghogho Cybernetics (SabiWaka Natural)
+- Stack: React Native 0.88, Expo SDK 58, Expo Router, TypeScript, Zustand, Expo SecureStore, Expo Local Authentication (biometrics), Expo Web Browser, React Native Reanimated
+- Highlights:
+  - Companion mobile telehealth app backed by `https://www.sabiwakanatural.com` APIs.
+  - SecureStore JWT persistence, biometric login, 2FA modal verification, searchable specialist directory by department, live video consultation joining, and Stripe/Paystack Coin wallet top-up with cryptographic verification.
+
+### 14. TCPRI LMS — The Certified Product & Research Institute
+- Client: Taghogho Cybernetics (TCPRI)
+- Stack: Next.js 15 (App Router), React 19, TypeScript, MongoDB Atlas, Mongoose 8, NextAuth.js JWT, bcryptjs, Cloudinary, Stripe (USD), Paystack (NGN), Recharts, Tailwind CSS
+- Highlights:
+  - Executive accredited LMS with HD Cloudinary video classrooms, downloadable PDF guides, lesson checkpoints, and assessments.
+  - Cryptographic diploma issuance with public live QR verification (`/verify/[id]`).
+  - Dual-currency Stripe (USD) and Paystack (NGN) financial ledger with 12-month Recharts revenue trajectories, faculty grading queue, CSV scholar journal exports, and zero-dependency Joyride interactive walkthrough tours.

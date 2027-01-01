@@ -255,7 +255,7 @@
 }
 
 .t-whoami-face-box {
-  width: min(100%, 480px);
+  width: min(100%, 440px, calc((100vh - var(--nav) - var(--term) - 64px) * 0.738));
   max-height: calc(100vh - var(--nav) - var(--term) - 40px);
   will-change: transform;
   transform-origin: 65.9% 48.7%;
@@ -387,8 +387,8 @@
 .t-proj-btn {
   font-family: var(--head);
   font-weight: 400;
-  font-size: clamp(28px, 3.2vw, 48px);
-  line-height: 0.98;
+  font-size: clamp(22px, 2.35vw, 35px);
+  line-height: 1.02;
   text-transform: uppercase;
   color: var(--dim);
   text-align: left;

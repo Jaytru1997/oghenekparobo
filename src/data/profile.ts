@@ -20,13 +20,16 @@ export interface ProjectItem {
   ctaUrl?: string
   techStack: string
   diagram?:
-    | 'runwise'
-    | 'hub'
-    | 'xelfuel'
-    | 'competelligence'
-    | 'auditelligence'
-    | 'japar'
-    | 'aetherflow'
+  | 'runwise'
+  | 'hub'
+  | 'xelfuel'
+  | 'sabiwaka'
+  | 'sabiwaka-mobile'
+  | 'tcpri'
+  | 'competelligence'
+  | 'auditelligence'
+  | 'japar'
+  | 'aetherflow'
   terminalOutput: string
   featured?: boolean
   showInTechie?: boolean
@@ -200,110 +203,110 @@ export const IDE_CODE_LINES: Array<{
   num: number
   tokens: Array<{ text: string; kind: 'kw' | 'type' | 'fn' | 'str' | 'prop' | 'pun' | 'dim' }>
 }> = [
-  {
-    num: 1,
-    tokens: [
-      { text: '// app/api/live-chat/relay/route.ts', kind: 'dim' },
-    ],
-  },
-  {
-    num: 2,
-    tokens: [
-      { text: 'import ', kind: 'kw' },
-      { text: '{ ', kind: 'pun' },
-      { text: 'createNextRelayHandler ', kind: 'fn' },
-      { text: '} ', kind: 'pun' },
-      { text: 'from ', kind: 'kw' },
-      { text: "'react-concierge-chat/server'", kind: 'str' },
-      { text: ';', kind: 'pun' },
-    ],
-  },
-  { num: 3, tokens: [] },
-  {
-    num: 4,
-    tokens: [
-      { text: 'export const ', kind: 'kw' },
-      { text: '{ ', kind: 'pun' },
-      { text: 'GET', kind: 'prop' },
-      { text: ', ', kind: 'pun' },
-      { text: 'POST ', kind: 'prop' },
-      { text: '} = ', kind: 'pun' },
-      { text: 'createNextRelayHandler', kind: 'fn' },
-      { text: '({', kind: 'pun' },
-    ],
-  },
-  {
-    num: 5,
-    tokens: [
-      { text: '  transport: ', kind: 'prop' },
-      { text: "'sse-bidirectional'", kind: 'str' },
-      { text: ',', kind: 'pun' },
-    ],
-  },
-  {
-    num: 6,
-    tokens: [
-      { text: '  storage: ', kind: 'prop' },
-      { text: "'zero-db-indexeddb'", kind: 'str' },
-      { text: ',', kind: 'pun' },
-    ],
-  },
-  {
-    num: 7,
-    tokens: [
-      { text: '  maxAttachmentBytes: ', kind: 'prop' },
-      { text: '5 * 1024 * 1024', kind: 'type' },
-      { text: ',', kind: 'pun' },
-    ],
-  },
-  {
-    num: 8,
-    tokens: [
-      { text: '  chime: ', kind: 'prop' },
-      { text: "'web-audio-synth'", kind: 'str' },
-      { text: ',', kind: 'pun' },
-    ],
-  },
-  {
-    num: 9,
-    tokens: [
-      { text: '});', kind: 'pun' },
-    ],
-  },
-  { num: 10, tokens: [] },
-  {
-    num: 11,
-    tokens: [
-      { text: '// Client: drop-in widget + staff desk', kind: 'dim' },
-    ],
-  },
-  {
-    num: 12,
-    tokens: [
-      { text: 'export function ', kind: 'kw' },
-      { text: 'SupportDesk', kind: 'fn' },
-      { text: '() {', kind: 'pun' },
-    ],
-  },
-  {
-    num: 13,
-    tokens: [
-      { text: '  return ', kind: 'kw' },
-      { text: '<', kind: 'pun' },
-      { text: 'ConciergeChat ', kind: 'type' },
-      { text: 'authRoute=', kind: 'prop' },
-      { text: '"/api/auth/me" ', kind: 'str' },
-      { text: '/>', kind: 'pun' },
-      { text: ';', kind: 'pun' },
-    ],
-  },
-  {
-    num: 14,
-    tokens: [
-      { text: '}', kind: 'pun' },
-    ],
-  },
-]
+    {
+      num: 1,
+      tokens: [
+        { text: '// app/api/live-chat/relay/route.ts', kind: 'dim' },
+      ],
+    },
+    {
+      num: 2,
+      tokens: [
+        { text: 'import ', kind: 'kw' },
+        { text: '{ ', kind: 'pun' },
+        { text: 'createNextRelayHandler ', kind: 'fn' },
+        { text: '} ', kind: 'pun' },
+        { text: 'from ', kind: 'kw' },
+        { text: "'react-concierge-chat/server'", kind: 'str' },
+        { text: ';', kind: 'pun' },
+      ],
+    },
+    { num: 3, tokens: [] },
+    {
+      num: 4,
+      tokens: [
+        { text: 'export const ', kind: 'kw' },
+        { text: '{ ', kind: 'pun' },
+        { text: 'GET', kind: 'prop' },
+        { text: ', ', kind: 'pun' },
+        { text: 'POST ', kind: 'prop' },
+        { text: '} = ', kind: 'pun' },
+        { text: 'createNextRelayHandler', kind: 'fn' },
+        { text: '({', kind: 'pun' },
+      ],
+    },
+    {
+      num: 5,
+      tokens: [
+        { text: '  transport: ', kind: 'prop' },
+        { text: "'sse-bidirectional'", kind: 'str' },
+        { text: ',', kind: 'pun' },
+      ],
+    },
+    {
+      num: 6,
+      tokens: [
+        { text: '  storage: ', kind: 'prop' },
+        { text: "'zero-db-indexeddb'", kind: 'str' },
+        { text: ',', kind: 'pun' },
+      ],
+    },
+    {
+      num: 7,
+      tokens: [
+        { text: '  maxAttachmentBytes: ', kind: 'prop' },
+        { text: '5 * 1024 * 1024', kind: 'type' },
+        { text: ',', kind: 'pun' },
+      ],
+    },
+    {
+      num: 8,
+      tokens: [
+        { text: '  chime: ', kind: 'prop' },
+        { text: "'web-audio-synth'", kind: 'str' },
+        { text: ',', kind: 'pun' },
+      ],
+    },
+    {
+      num: 9,
+      tokens: [
+        { text: '});', kind: 'pun' },
+      ],
+    },
+    { num: 10, tokens: [] },
+    {
+      num: 11,
+      tokens: [
+        { text: '// Client: drop-in widget + staff desk', kind: 'dim' },
+      ],
+    },
+    {
+      num: 12,
+      tokens: [
+        { text: 'export function ', kind: 'kw' },
+        { text: 'SupportDesk', kind: 'fn' },
+        { text: '() {', kind: 'pun' },
+      ],
+    },
+    {
+      num: 13,
+      tokens: [
+        { text: '  return ', kind: 'kw' },
+        { text: '<', kind: 'pun' },
+        { text: 'ConciergeChat ', kind: 'type' },
+        { text: 'authRoute=', kind: 'prop' },
+        { text: '"/api/auth/me" ', kind: 'str' },
+        { text: '/>', kind: 'pun' },
+        { text: ';', kind: 'pun' },
+      ],
+    },
+    {
+      num: 14,
+      tokens: [
+        { text: '}', kind: 'pun' },
+      ],
+    },
+  ]
 
 export const PROJECTS: ProjectItem[] = [
   {
@@ -354,6 +357,55 @@ export const PROJECTS: ProjectItem[] = [
     diagram: 'xelfuel',
     terminalOutput:
       'XELFUEL (xelfuel.ng). Depot-isolated XelWallets, Sturges pump clustering, NRS QR invoices & <45s n8n voice dispatch.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
+    id: 'sabiwaka',
+    name: 'SABIWAKA',
+    humanSummary:
+      'Multi-vendor pharmaceutical e-commerce, telehealth booking & Tiptap CMS with region-routed Stripe/Paystack, Coins wallet, 2FA & RabbitMQ workers.',
+    shortSummary:
+      'Multi-vendor health marketplace on Next.js 16 + Prisma/MySQL with Daily.co consultations, region-routed Stripe/Paystack & RabbitMQ email queues.',
+    ctaLabel: 'Visit SabiWaka',
+    ctaUrl: 'https://www.sabiwakanatural.com',
+    techStack:
+      'Next.js 16.2, React 19, Prisma, MySQL/MariaDB, NextAuth + TOTP 2FA, Daily.co, Stripe, Paystack, RabbitMQ, Tiptap, PostHog',
+    diagram: 'sabiwaka',
+    terminalOutput:
+      'SABIWAKA (sabiwakanatural.com). Multi-vendor health e-commerce, telehealth, Coins wallet & RabbitMQ worker.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
+    id: 'sabiwaka-mobile',
+    name: 'SABIWAKA MOBILE',
+    humanSummary:
+      'Native iOS & Android telehealth app (Expo / React Native) with SecureStore JWT, biometrics, 2FA, specialist directory & Stripe/Paystack Coin wallet.',
+    shortSummary:
+      'Cross-platform React Native + Expo Router telehealth companion connecting to sabiwakanatural.com with biometric auth & live video bookings.',
+    status: 'iOS & Android · Expo',
+    techStack:
+      'React Native 0.88, Expo SDK 58, Expo Router, TypeScript, Zustand, Expo SecureStore, Local Auth Biometrics, Stripe & Paystack',
+    diagram: 'sabiwaka-mobile',
+    terminalOutput:
+      'SABIWAKA MOBILE (iOS/Android). Expo Router telehealth app, SecureStore + biometrics, Coins checkout & video sessions.',
+    showInTechie: true,
+    showInHumanRow: true,
+  },
+  {
+    id: 'tcpri',
+    name: 'TCPRI LMS',
+    humanSummary:
+      'Executive accredited LMS with HD Cloudinary classrooms, faculty grading queue, dual USD/NGN Stripe+Paystack ledger & cryptographic QR diploma verification.',
+    shortSummary:
+      'Accredited masterclass LMS on Next.js 15 + MongoDB with QR certificate verification (/verify/[id]), Recharts dual-currency ledger & custom Joyride tours.',
+    status: 'Executive LMS · TCPRI',
+    techStack:
+      'Next.js 15, React 19, MongoDB Atlas, Mongoose 8, NextAuth JWT, Cloudinary, Stripe (USD), Paystack (NGN), Recharts',
+    diagram: 'tcpri',
+    terminalOutput:
+      'TCPRI LMS. Executive learning platform, QR diploma verification (/verify/[id]), dual USD/NGN Stripe+Paystack ledger.',
     showInTechie: true,
     showInHumanRow: true,
   },
@@ -512,7 +564,7 @@ export const STACK_CATEGORIES: StackCategory[] = [
   {
     id: 'frontend',
     label: 'Frontend',
-    items: ['NEXT.JS', 'REACT 19', 'VITE', 'TANSTACK', 'TAILWIND', 'ZUSTAND'],
+    items: ['NEXT.JS', 'REACT 19', 'REACT NATIVE', 'VITE', 'TAILWIND', 'ZUSTAND'],
   },
   {
     id: 'ai',

@@ -274,6 +274,8 @@ svg {
 /* Animated Face Wrapper */
 .anim-face {
   position: relative;
+  display: block;
+  width: 100%;
   aspect-ratio: 756 / 1024;
   user-select: none;
   pointer-events: auto;
