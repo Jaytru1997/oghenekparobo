@@ -1,5 +1,12 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { HUMAN_HERO, PROFILE } from '../../data/profile'
+import {
+  formatAudioTime,
+  getProfileAudioState,
+  type ProfileAudioState,
+  subscribeProfileAudio,
+  toggleProfileAudio,
+} from '../../utils/profileAudio'
 import { PillButton } from '../PillButton'
 
 interface HumanHeroProps {
@@ -11,6 +18,12 @@ export const HumanHero: React.FC<HumanHeroProps> = ({
   onBookClick,
   onBuildingClick,
 }) => {
+  const [audio, setAudio] = useState<ProfileAudioState>(getProfileAudioState)
+
+  useEffect(() => subscribeProfileAudio(setAudio), [])
+
+  const isPlaying = audio.status === 'playing'
+
   return (
     <section className="h-hero" id="top" aria-label="Introduction">
       <div className="h-hero-left">
@@ -37,6 +50,41 @@ export const HumanHero: React.FC<HumanHeroProps> = ({
             onClick={onBuildingClick}
           />
         </div>
+
+        <button
+          type="button"
+          className={`listen-pill ${isPlaying ? 'is-playing' : ''}`}
+          onClick={toggleProfileAudio}
+          aria-pressed={isPlaying}
+        >
+          <span className="listen-chip" aria-hidden="true">
+            {isPlaying ? (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1" />
+                <rect x="14" y="4" width="4" height="16" rx="1" />
+              </svg>
+            ) : (
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M7 4.5v15l12-7.5z" />
+              </svg>
+            )}
+          </span>
+          <span>
+            {isPlaying
+              ? `Listening · ${formatAudioTime(audio.currentTime)}`
+              : audio.status === 'paused'
+                ? 'Resume my profile'
+                : 'Listen to my profile'}
+          </span>
+          {isPlaying && (
+            <span className="eq-bars is-dark" aria-hidden="true">
+              <i />
+              <i />
+              <i />
+              <i />
+            </span>
+          )}
+        </button>
 
         <dl className="h-hero-creds">
           {HUMAN_HERO.credentials.map((cred) => (

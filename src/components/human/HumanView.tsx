@@ -7,6 +7,7 @@ import { playTick } from '../../utils/sound'
 import { AnimatedFace } from '../AnimatedFace'
 import { BrandLogo } from '../BrandLogo'
 import { PillButton } from '../PillButton'
+import { ProfileAudioPlayer } from '../ProfileAudioPlayer'
 import { BeliefBanner } from './BeliefBanner'
 import { BioManifesto } from './BioManifesto'
 import { FaceSlicer } from './FaceSlicer'
@@ -401,6 +402,8 @@ export const HumanView: React.FC<HumanViewProps> = ({
         />
         <HumanFooter onSwitchTechie={onSwitchTechie} />
       </main>
+
+      <ProfileAudioPlayer />
     </div>
   )
 }

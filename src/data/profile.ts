@@ -104,6 +104,7 @@ export const PROFILE = {
   speakingPortraitPath: '/images/speaking-portrait.png',
   humanFacePath: '/images/human.png',
   machineFacePath: '/images/machine.png',
+  audioPath: '/audio/profile-voiceover.mp3',
 } as const
 
 export const ENTRY_COPY = {
@@ -170,9 +171,12 @@ export const ROLE_BANDS: RoleBand[] = [
     theme: 'ink',
     wordColor: 'white',
     slice: 'bottom',
-    initialMachine: true,
+    initialMachine: false,
   },
 ]
+
+export const PROFILE_NARRATION =
+  "Mr. Oghenekparobo Onosemuode is a trailblazing tech visionary and esteemed founder of Lesous Technology LTD, whose unparalleled expertise is transforming Nigeria's innovation landscape. A certified Software Engineer with a BSc in Medical Biochemistry and a Master's in Cryptography in view, he commands global authority, having won multiple awards in cryptocurrency, Web3, AgriTech, and FinTech hackathons worldwide and consulting at RocketDevs as a top 1 percent AI and Distributed Systems Engineer. As Director of Media at The True Worshipers Nation Church, he drives technological excellence with brilliance in system design, consulting for organizations like Transcorp Nigeria, where he trained staff in IT. Mr. Oghenekparobo Onosemuode is married to his delightful wife, DTh. Mrs. Anita Onosemuode, and blessed with a son, Machshevet-El Efemena Oghenekparobo. His groundbreaking innovations empower businesses across Nigeria and in the Diaspora, mentoring young tech enthusiasts to shape the future. With boundless vision and faith, Mr. Onosemuode ignites progress. Please welcome a true titan of technology."
 
 export const BIO_COPY = {
   manifesto:

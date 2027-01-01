@@ -18,8 +18,10 @@ import {
   subscribeSound,
   toggleSound,
 } from '../../utils/sound'
+import { getProfileAudioState, toggleProfileAudio } from '../../utils/profileAudio'
 import { AnimatedFace } from '../AnimatedFace'
 import { BrandLogo } from '../BrandLogo'
+import { ProfileAudioPlayer } from '../ProfileAudioPlayer'
 import { StackPhysics } from './StackPhysics'
 import { TechieContact } from './TechieContact'
 import { TechieProjects } from './TechieProjects'
@@ -191,7 +193,17 @@ export const TechieView: React.FC<TechieViewProps> = ({
 
     if (cmd === 'help' || cmd === 'ls') {
       setTermOut(
-        'Commands: whoami | stack <area> | open <project> | services <name> | ./contact.sh <topic> | human | sound on|off | clear',
+        'Commands: whoami | listen | stack <area> | open <project> | services <name> | ./contact.sh <topic> | human | sound on|off | clear',
+      )
+      return
+    }
+    if (cmd === 'listen' || cmd === 'profile') {
+      const wasPlaying = getProfileAudioState().status === 'playing'
+      toggleProfileAudio()
+      setTermOut(
+        wasPlaying
+          ? 'Profile voiceover paused.'
+          : 'Playing AI voice profile narration...',
       )
       return
     }
@@ -498,6 +510,8 @@ export const TechieView: React.FC<TechieViewProps> = ({
         output={termOut}
         onExecute={handleTerminalCommand}
       />
+
+      <ProfileAudioPlayer elevatedAboveTerminal />
     </div>
   )
 }
